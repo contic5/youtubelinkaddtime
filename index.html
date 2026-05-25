@@ -1,0 +1,119 @@
+<html>
+<head>
+<title>Youtube Link Add Time</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+<link href="mystyle.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+<main>
+<h1 class="title">Youtube Link Time Generator</h1>
+<form id='myform'>
+
+<div class="content">
+<label for='origlink' class="label">Link:</label> 
+<input id='origlink' value='https://www.youtube.com/watch?v=kPRA0W1kECg' class="input" size=64>
+</div>
+
+<div class="content">
+<label for='hours' class="label">Hours:</label> 
+<input id='hours' type='number' class="input" value=0>
+</div>
+
+<div class="content">
+<label for='minutes' class="label">Minutes:</label> 
+<input id='minutes' type='number' class="input" value=0>
+</div>
+
+<div class="content">
+<label for='seconds' class="label">Seconds:</label> 
+<input id='seconds' type='number' class="input" value=0>
+</div>
+
+</form>
+
+<button onclick='generatelink()' type='button' class="button">Generate Link</button>
+
+<div class="content">
+<label for="new_link" class="label">New Link</label>
+<input type='text' id='newlink' size=75 class="input" value='https://youtu.be/kPRA0W1kECg?t=300'></p>
+</div>
+
+<button onclick='clearlink()' class="button">Clear Original Link</button>
+<button onclick='cleartimes()' class="button">Clear Times</button>
+<button onclick='copylink()' type='button' class="button">Copy New Link</button>
+
+<div class="content">
+<label for="showembededlink" class="label">Embeded Link</label>
+<input type='text' id='showembededlink' size=75 class="input" value='https://www.youtube.com/embed/kPRA0W1kECg?start=60'>
+</div>
+
+<iframe  id='embededlink' width="420" height="315"
+src="https://www.youtube.com/embed/kPRA0W1kECg?start=60">
+</iframe>
+</main>
+
+<script>
+function copylink()
+{
+  /* Get the text field */
+  var copyText = document.getElementById("newlink");
+
+  /* Select the text field */
+  copyText.select();
+  copyText.setSelectionRange(0, 99999); /* For mobile devices */
+
+  /* Copy the text inside the text field */
+  document.execCommand("copy");
+
+  /* Alert the copied text */
+}
+function cleartimes()
+{
+  document.getElementById("hours").value=0;
+  document.getElementById("minutes").value=0;
+  document.getElementById("seconds").value=0;
+}
+function clearlink()
+{
+  document.getElementById("origlink").value="";
+  //alert('Deleting Link');
+}
+function generatelink()
+{
+  var origlinktext=document.getElementById("origlink").value;
+  var hours=document.getElementById("hours").value;
+  var minutes=document.getElementById("minutes").value;
+  var seconds=document.getElementById("seconds").value;
+  if(hours=='')
+  {
+    hours=0;
+  }
+  if(minutes=='')
+  {
+    minutes=0;
+  }
+  if(seconds=='')
+  {
+    seconds=0;
+  }
+
+  var totaltime=parseInt(hours)*3600+parseInt(minutes)*60+parseInt(seconds);
+  var newlinktext=origlinktext;
+  if(origlinktext.includes("?"))
+  {
+    newlinktext+='&feature=youtu.be&t='+totaltime;
+  }
+  else
+  {
+    newlinktext+='?t='+totaltime;
+  }
+  document.getElementById("newlink").value=newlinktext;
+  updateembeded(origlinktext,totaltime);
+}
+document.getElementById("embededlink").onload=function()
+{
+    document.body.clientHeight=(document.body.clientHeight+315)+"px";
+}
+</script>
+</body>
+</html>

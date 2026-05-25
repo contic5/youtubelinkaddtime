@@ -1,0 +1,148 @@
+<html>
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <style type='text/css'>
+  body
+  {
+    background-color:#458b74;
+    display: flex;
+    font-size: 18px;
+  }
+  button
+  {
+    font-size: 24px;
+  }
+  main
+  {
+    width: 70%;
+    background-color: #bcee68;
+    border: black solid 5px;
+    padding: 5px;
+  }
+  </style>
+</head>
+<body>
+<div class='sidebar'></div>
+<div class='main'>
+<h1>Youtube Link Time Generator</h1>
+<form id='myform'>
+<p>
+Original Link:<input id='origlink' value='https://www.youtube.com/watch?v=kPRA0W1kECg' size=64>
+</p>
+<p>
+Hours:<input id='hours' type='number' value=0>
+</p>
+<p>
+Minutes:<input id='minutes' type='number' value=5>
+</p>
+<p>
+Seconds:<input id='seconds' type='number' value=18>
+</p>
+</form>
+<p><button onclick='generatelink()' type='button' >Generate Link</button></p>
+<p>New Link</p>
+<p><input type='text' id='newlink' size=75 value='https://www.youtube.com/watch?v=kPRA0W1kECg&feature=youtu.be&t=60'></p>
+<p><button onclick='clearlink()'>Clear Original Link</button></p>
+<p><button onclick='cleartimes()'>Clear Times</button></p>
+<p><button onclick='copylink()' type='button' >Copy New Link</button></p>
+<p>Embeded Link</p>
+<p><input type='text' id='showembededlink' size=75 value='https://www.youtube.com/embed/kPRA0W1kECg?start=60'></p>
+<iframe  id='embededlink' width="420" height="315"
+src="https://www.youtube.com/embed/kPRA0W1kECg?start=60">
+</iframe>
+<script>
+
+$( document ).ready(function()
+{
+  $("#myform").on("input", function()
+  {
+    generatelink();
+  });
+});
+
+function generatelink()
+{
+  var origlinktext=$("#origlink").val();
+  var hours=$("#hours").val();
+  var minutes=$("#minutes").val();
+  var seconds=$("#seconds").val();
+  if(hours=='')
+  {
+    hours=0;
+  }
+  if(minutes=='')
+  {
+    minutes=0;
+  }
+  if(seconds=='')
+  {
+    seconds=0;
+  }
+
+  var totaltime=parseInt(hours)*3600+parseInt(minutes)*60+parseInt(seconds);
+  var newlinktext=origlinktext;
+  if(origlinktext.includes("?"))
+  {
+    newlinktext+='&feature=youtu.be&t='+totaltime;
+  }
+  else
+  {
+    newlinktext+='?t='+totaltime;
+  }
+  $("#newlink").val(newlinktext);
+  updateembeded(origlinktext,totaltime);
+}
+function updateembeded(origlinktext,totaltime)
+{
+  videoid='';
+  if(origlinktext.includes("?"))
+  {
+    parts=origlinktext.split('?');
+    videoid=parts[1];
+    videoid=videoid.substring(2,videoid.length);
+    //alert(videoid);
+  }
+  else
+  {
+    parts=origlinktext.split('/')
+    videoid=parts[parts.length-1];
+    //videoid=videoid.substring(2,videoid.length);
+    //alert(videoid);
+  }
+  link='https://www.youtube.com/embed/'+videoid+'?start='+totaltime;
+  //alert(link);
+  $('#showembededlink').val(link);
+  $('#embededlink').attr('src',link);
+}
+function copylink()
+{
+  /* Get the text field */
+  var copyText = document.getElementById("newlink");
+
+  /* Select the text field */
+  copyText.select();
+  copyText.setSelectionRange(0, 99999); /* For mobile devices */
+
+  /* Copy the text inside the text field */
+  document.execCommand("copy");
+
+  /* Alert the copied text */
+}
+function cleartimes()
+{
+  $('#hours').val(0);
+  $('#minutes').val(0);
+  $('#seconds').val(0);
+}
+function clearlink()
+{
+  $('#origlink').val('');
+  //alert('Deleting Link');
+}
+$('#embededlink').attr('src','https://www.youtube.com/embed/7T_YtklLyyo?start=60');
+generatelink();
+</script>
+</div>
+<div class='sidebar'></div>
+</body>
+</html>
